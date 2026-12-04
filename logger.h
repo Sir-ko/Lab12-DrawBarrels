@@ -1,8 +1,10 @@
+#pragma once
 #include <string>
 #include <iostream>
 #include <sstream>
 #include <fstream>
 #include <ctime>
+#include <iomanip>
 
 enum LogLevel {
     Info = 0,
@@ -19,13 +21,13 @@ std::string currentTimeHMS() {
         localtime_r(&t, &tm);
     #endif
     std::ostringstream oss;
-    oss << "[" << std::put_time(&tm, "%H:%M:%S") << "]"; //put_time is working only with stream
+    oss << "[" << std::put_time(&tm, "%Y-%m-%d %H:%M:%S") << "]"; //put_time is working only with stream
     return oss.str();
 }
 
 class Logger {
 public:
-    static bool log(LogLevel msg_type, std::string& msg) {
+    static bool log(LogLevel msg_type, const std::string& msg) {
         std::string result;
         result = currentTimeHMS();
 

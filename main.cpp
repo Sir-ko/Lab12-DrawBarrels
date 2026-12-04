@@ -1,6 +1,6 @@
 #include <iostream>
 #include "correctInput.h"
-#include "logger.h"          // ← добавлено
+#include "logger.h"
 #include <vector>
 #include <random>
 #include <algorithm>
@@ -20,32 +20,34 @@ int main() {
         numbers[i] = i+1;
     }
 
-    std::cout << "Input k (amount of barrels to draw, 1 <= k <= " << N << ")" << std::endl;
-    int k = CorrectInput::inputInt(1, N);
-    Logger::log(LogLevel::Info, "k = " + std::to_string(k));
-
-    if (k == N) {
-        Logger::log(LogLevel::Warning, "k == N: all barrels will be drawn");
-    }
-
     std::vector<int> drawedBarrels;
-    drawedBarrels.reserve(k);
 
-    for (int i = 0; i < k; ++i) {
-        std::uniform_int_distribution<int> dist(0, static_cast<int>(numbers.size()) - 1);
-        int idx = dist(rng); // generating random index to draw
-        int value = numbers[idx];
+    std::cout << "Press ENTER to draw a barrel, or 'q' to quit." << std::endl;
+    std::string input;
+    int i = 0;
 
-        Logger::log(LogLevel::Info,
-            "draw #" + std::to_string(i + 1) +
-            ": idx=" + std::to_string(idx) +
-            ", value=" + std::to_string(value) +
-            ", remaining=" + std::to_string(numbers.size()));
-
-        drawedBarrels.push_back(value);
-        numbers.erase(numbers.begin() + idx); // deleting drawed number
+    while (!numbers.empty()) {
+    std::getline(std::cin, input);
+    if (input == "q" || input == "Q") {
+        Logger::log(LogLevel::Info, "Game interrupted by user");
+        break;
     }
 
+    std::uniform_int_distribution<int> dist(0, static_cast<int>(numbers.size()) - 1);
+    int idx = dist(rng);
+    int value = numbers[idx];
+
+    Logger::log(LogLevel::Info,
+        "draw #" + std::to_string(i + 1) +
+        ": idx=" + std::to_string(idx) +
+        ", value=" + std::to_string(value) +
+        ", remaining=" + std::to_string(numbers.size()));
+
+    drawedBarrels.push_back(value);
+    numbers.erase(numbers.begin() + idx);
+    ++i;
+    std::cout << "Drawn: " << value << " (left: " << numbers.size() << ")" << std::endl;
+    }
     std::cout << "Drawed barrels: ";
     for(auto it = drawedBarrels.begin(); it != drawedBarrels.end(); ++it) {
         std::cout << *it << " ";

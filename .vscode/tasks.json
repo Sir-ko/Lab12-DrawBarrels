@@ -9,6 +9,7 @@
                 "-g",
                 "main.cpp",
                 "correctInput.h",
+                "logger.h",
                 "-o",
                 "app"
             ],
